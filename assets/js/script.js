@@ -2,22 +2,40 @@ const characters = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O"
 "/"];
 
 const buttonEl = document.getElementById("button-el");
+const passwordOneEl = document.getElementById("passowordOne-el");
+const passwordTwo = document.getElementById("passowordTwo-el");
 
 // Loop through characters 15 times
 //On each iteration select a random char 
 //Store chars into an array 
 
-const generatePassword = () => {
+const generatePasswordOne = () => {
     const passwordOne = [];
-    for (let i = 0; i < 15; i ++) {
-        const randomIndex = Math.floor(Math.random() * characters.length);
-        const randomChar = characters[randomIndex]
-        passwordOne.push(randomChar);
+        for (let i = 0; i < 15; i ++) {
+            const randomIndexOne = Math.floor(Math.random() * characters.length);
+            const randomCharsOne = characters[randomIndexOne]
+            passwordOne.push(randomCharsOne);
+        }
+    generatePasswordTwo();
+    return passwordOne.join("")
+}
+
+const generatePasswordTwo = () => {
+    const passwordTwo = [];
+    for  (let i = 0; i < 15; i ++) {
+        let randomIndexTwo = Math.floor(Math.random() * characters.length);
+        let randomCharsTwo = characters[randomIndexTwo];
+        passwordTwo.push(randomCharsTwo)
     }
-    console.log(passwordOne)
-    // return passwordOne
+    
+    return passwordTwo.join("")
 }
 
 
 
-buttonEl.addEventListener("click", generatePassword);
+
+buttonEl.addEventListener("click", generatePasswordOne);
+
+
+
+
