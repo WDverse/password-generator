@@ -1,0 +1,17 @@
+body{
+  margin: 0px;
+}
+
+#passwords{
+  display: flex;
+  justify-content: center;
+}
+
+
+.pswd{
+    border: 1px solid black;
+    width: 200px;
+    display: inline;
+    margin: 10px;
+    height: 30px;
+}
