@@ -13,7 +13,6 @@ const lengthValueEl = document.getElementById("length-value")
 lengthValueEl.textContent = lengthInputEl.value;
 lengthInputEl.addEventListener("input", ()=> {
     lengthValueEl.textContent = lengthInputEl.value;
-    renderPassword();
 })
 
 function generatePassword (length) {
