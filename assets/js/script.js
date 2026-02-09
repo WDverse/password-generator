@@ -15,7 +15,7 @@ lengthInputEl.addEventListener("input", ()=> {
     lengthValueEl.textContent = lengthInputEl.value;
 })
 
-function generatePassword (length) {
+const generatePassword = (length) => {
     let password = "";
     for (let i = 0; i < length; i++) {
         let randomIndex = Math.floor(Math.random() * characters.length);
@@ -24,7 +24,7 @@ function generatePassword (length) {
     return password;
 }
 
-function renderPassword () {
+const renderPassword  = () => {
     const length = Number(lengthInputEl.value)
     passwordOneEl.textContent = generatePassword(length);
     passwordTwoEl.textContent = generatePassword(length);
