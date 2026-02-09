@@ -4,10 +4,13 @@ const characters = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O",
 const buttonEl = document.getElementById("button-el");
 const passwordOneEl = document.getElementById("passwordOne-el");
 const passwordTwoEl = document.getElementById("passwordTwo-el");
+const copyBtnOne = document.getElementById("copy-one");
+const copyBtnTwo = document.getElementById("copy-two");
+
 
 
 function generatePassword (length = 15) {
-    let password = [];
+    let password = "";
 
     for (let i = 0; i < length; i++) {
         let randomIndex = Math.floor(Math.random() * characters.length);
@@ -22,8 +25,32 @@ function renderPassword () {
     passwordTwoEl.textContent = generatePassword();
 }
 
+ const copyToClipboard = async (passwordEl, btnEl) => {
+    if (!passwordEl.textContent){
+        alert("Generate passwords first!")
+        return
+    }
+    try {
+        await navigator.clipboard.writeText(passwordEl.textContent)
+        btnEl.textContent = "Copied";
+
+        setTimeout(()=> {
+            btnEl.textContent = "Copy"
+        }, 1000)
+    }catch {
+        btnEl.textContent = "Failed to copy"
+    }
+
+}
+
 
 buttonEl.addEventListener("click", renderPassword);
+copyBtnOne.addEventListener("click", ()=> {
+    copyToClipboard(passwordOneEl, copyBtnOne)
+})
+copyBtnTwo.addEventListener("click", ()=> {
+    copyToClipboard(passwordTwoEl, copyBtnTwo)
+})
 
 
 
