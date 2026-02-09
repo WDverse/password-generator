@@ -13,11 +13,12 @@ body{
 }
 
 
-span{
+.pswd{
     display:inline-block;
     border: 1px solid black;
-    width: 150px;
+    width: 300px;
     margin: 10px;
     height: 20px;
     font-family: monospace;
+    text-align: center;
 }

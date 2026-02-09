@@ -6,24 +6,31 @@ const passwordOneEl = document.getElementById("passwordOne-el");
 const passwordTwoEl = document.getElementById("passwordTwo-el");
 const copyBtnOne = document.getElementById("copy-one");
 const copyBtnTwo = document.getElementById("copy-two");
+const lengthInputEl = document.getElementById ("length-input");
+const lengthValueEl = document.getElementById("length-value")
 
 
+lengthValueEl.textContent = lengthInputEl.value;
+lengthInputEl.addEventListener("input", ()=> {
+    lengthValueEl.textContent = lengthInputEl.value;
+    renderPassword();
+})
 
-function generatePassword (length = 15) {
+function generatePassword (length) {
     let password = "";
-
     for (let i = 0; i < length; i++) {
         let randomIndex = Math.floor(Math.random() * characters.length);
         password+= characters[randomIndex]
     }
-    
     return password;
 }
 
 function renderPassword () {
-    passwordOneEl.textContent = generatePassword();
-    passwordTwoEl.textContent = generatePassword();
+    const length = Number(lengthInputEl.value)
+    passwordOneEl.textContent = generatePassword(length);
+    passwordTwoEl.textContent = generatePassword(length);
 }
+
 
  const copyToClipboard = async (passwordEl, btnEl) => {
     if (!passwordEl.textContent){
@@ -43,8 +50,8 @@ function renderPassword () {
 
 }
 
-
 buttonEl.addEventListener("click", renderPassword);
+
 copyBtnOne.addEventListener("click", ()=> {
     copyToClipboard(passwordOneEl, copyBtnOne)
 })
