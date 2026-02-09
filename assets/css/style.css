@@ -7,11 +7,17 @@ body{
   justify-content: center;
 }
 
+.password-box{
+  display: flex;
+  align-items: center;
+}
 
-.pswd{
+
+span{
+    display:inline-block;
     border: 1px solid black;
-    width: 200px;
-    display: inline;
+    width: 150px;
     margin: 10px;
-    height: 30px;
+    height: 20px;
+    font-family: monospace;
 }
