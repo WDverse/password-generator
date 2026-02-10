@@ -1,5 +1,6 @@
 :root {
   --red : #D81E5B;
+  --lighter-red: #dc2f68;
   --blue: #1D263B;
   --lighter-blue: #222e47;
   --white: white; 
@@ -51,6 +52,14 @@ input[type="range"] {
   cursor: pointer;
 }
 
+
+input[type="range"]::-moz-range-track {
+  height: 1px;
+  background: var(--grey); 
+  border-radius: 999px;
+}
+
+
 input[type="range"]::-webkit-slider-runnable-track {
   height: 1px;
   background: var(--grey); 
@@ -65,8 +74,21 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 50%;
   margin-top: -8px; /* centers thumb on track */
 }
+
+input[type="range"]::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  background: var(--red);
+  border-radius: 50%;
+  margin-top: -8px;
+}
+input[type="range"]::-moz-range-thumb:hover{
+  background-color: var(--lighter-red);
+}
+
+
 input[type="range"]::-webkit-slider-thumb:hover {
-  background-color: #dc2f68;
+  background-color: var(--lighter-red);
 }
 
 
@@ -83,7 +105,7 @@ button {
 
 button:hover{
   cursor: pointer;
-  background-color: #dc2f68;
+  background-color: var(--lighter-red);
 }
 
 #gen-button-el{
