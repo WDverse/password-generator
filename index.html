@@ -9,33 +9,33 @@
 
     <body>
         <div>
-            <h1>Generate a random password</h1>
+            <h1> <span id="generate-text"> Generate a</span> <br> <span id="random-password-text">random password</span></h1>
             <p>Never use an insecure password again</p>
         </div>
 
-        <div>
+        <div id="slider">
             <label for="length-input">
                 Password length:
                 <span id="length-value">15</span>
             </label>
-            <input id="length-input" type="range" min="4" max="30" value="15">
+            <input id="length-input"  type="range" min="4" max="30" value="15">
         </div>
 
         <div>
-            <button id="button-el">Generate Passwords</button>
+            <button id="gen-button-el">Generate Passwords</button>
         </div>
 
-        <hr>
+        <div id="hr"></div>
 
         <div id="passwords">
             <div class="password-box">
                 <span id="passwordOne-el" class="pswd"></span>
-                <button id="copy-one">Copy</button>
+                <button  class="copy-btn" id="copy-one">Copy</button>
             </div>
 
             <div class="password-box">
                 <span id="passwordTwo-el" class="pswd"></span>
-                <button id="copy-two">Copy</button>
+                <button class="copy-btn" id="copy-two">Copy</button>
             </div>
         </div>
 
